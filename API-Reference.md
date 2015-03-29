@@ -1,6 +1,6 @@
 # API Reference
 
-## Index of calls
+## Index
 * Users: [new](#new-user), [get](#get-user), [list](#list-users), [update](#update-user), [delete](#delete-user)
 * Resources: new, get, list, update, delete
 * Resource categories: new, get, list, update, delete
@@ -137,4 +137,4 @@ Status codes:
 
  [back to index]
 
-[back to index]: #api-calls
+[back to index]: #index
