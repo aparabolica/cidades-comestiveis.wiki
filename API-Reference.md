@@ -1,16 +1,14 @@
 # API Reference
 
 ## Index
-* Users: [new](#new-user), [get](#get-user), [list](#list-users), [update](#update-user), [delete](#delete-user)
+* [Users](#users): [new](#new-user), [get](#get-user), [list](#list-users), [update](#update-user), [delete](#delete-user)
 * Resources: new, get, list, update, delete
 * Resource categories: new, get, list, update, delete
 * Land: new, get, list, update, delete
 * Initiatives: new, get, list, update, delete
 
 
-## Users API calls
-
----
+## Users
 
 ### New user
 
