@@ -1,26 +1,24 @@
 # API Reference
 
 ## Index of calls
-* Users: [new](#new-user), [get](#retrieve-a-user), [list](#list-users), [update](#update-user), [delete](#delete-user)
+* Users: [new](#new-user), [get](#get-user), [list](#list-users), [update](#update-user), [delete](#delete-user)
 * Resources: new, get, list, update, delete
 * Resource categories: new, get, list, update, delete
 * Land: new, get, list, update, delete
 * Initiatives: new, get, list, update, delete
 
 
-## Calls description
-
-### Users API calls
+## Users API calls
 
 ---
 
-#### New user
+### New user
 
 ```
 POST /api/v1/users
 ```
 
-##### Input
+#### Input
 
  - `name`: *string* User name
  - `email`: *string* User e-mail
@@ -29,7 +27,7 @@ POST /api/v1/users
  - `latitute`: *number* User latitude *(optional)*
 
 
-##### Response
+#### Response
 
 Status codes:
  - `201` Created successfully
@@ -41,7 +39,7 @@ On success, returns the created user.
 
 ---
 
-### Retrieve an user
+### Get user
 
 ```
 GET /api/v1/users/:id
@@ -68,7 +66,7 @@ Response body example:
 
 ---
 
-### List of users
+### List users
 
 ```
 GET /api/v1/users
@@ -96,7 +94,7 @@ Response body:
 ---
 
 
-### Update an user
+### Update user
 
 **Authentication needed**: logged with same user id.
 ```
@@ -123,7 +121,7 @@ On success, returns the updated user.
 
 [back to index]
 
-### Delete an user
+### Delete user
 
 Authentication needed: must be admin with different user id.
 ```
