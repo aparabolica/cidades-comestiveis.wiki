@@ -8,7 +8,7 @@
 * Initiatives: new, get, list, update, delete
 
 
-## Users
+## Users routes
 
 ### New user
 
@@ -22,7 +22,7 @@ POST /api/v1/users
  - `email`: *string* User e-mail
  - `password`: *string* Password
  - `longitude`: *number* User longitude *(optional)*
- - `latitute`: *number* User latitude *(optional)*
+ - `latitude`: *number* User latitude *(optional)*
 
 
 #### Response
@@ -45,18 +45,19 @@ GET /api/v1/users/:id
 
 #### Response
 
-Object containing user data
+Status codes:
+ - `200` Success
+ - `404` Not found
 
-Response body:
-  * `id` _int_
+Success response body:
+  * `_id` _int_
   * `name` _string_
-  * `location` _[lon, lat]_ pair of location coordinates, if logged as the same user
 
 Response body example:
 
 ```json
 {
-  "id": 1,
+  "_id": 1,
   "name": "João da Silva",
   "location": [-3.53198127, -10.3964720]
 }
