@@ -1,12 +1,24 @@
 # API Reference
 
-## Index
-* [Users](#users): [new](#new-user), [get](#get-user), [list](#list-users), [update](#update-user), [delete](#delete-user)
+This API is under development.
+ 
+---
+
+ 
+## Endpoints
+
+### Available
+
+  * [User](#users): [new](#new-user), [update](#update-user), [get](#get-user), [list](#list-users)
+
+### Planned
+  
 * Resources: new, get, list, update, delete
 * Resource categories: new, get, list, update, delete
 * Land: new, get, list, update, delete
 * Initiatives: new, get, list, update, delete
 
+---
 
 ## Users routes
 
@@ -16,7 +28,7 @@
 POST /api/v1/users
 ```
 
-#### Input
+#### Parameters
 
  - `name`: *string* User name
  - `email`: *string* User e-mail
@@ -25,70 +37,25 @@ POST /api/v1/users
  - `latitude`: *number* User latitude *(optional)*
 
 
-#### Response
+#### Possible responses
 
-Status codes:
- - `201` Created successfully
- - `400` Bad request
+##### **Success**
+  * Status: `201 (created)`
+  * Response has created user as JSON:  
+    ```json
+    {
+      "_id": 1,
+      "name": "João da Silva",
+      "location": [-3.53198127, -10.3964720]
+    }
+    ```
+  
+##### **Failure**
+  * Status: `400 (bad request)`
+  * Response includes errors as JSON
 
-On success, returns the created user.
 
 [back to index]
-
----
-
-### Get user
-
-```
-GET /api/v1/users/:id
-```
-
-#### Response
-
-Status codes:
- - `200` Success
- - `404` Not found
-
-Success response body:
-  * `_id` _int_
-  * `name` _string_
-
-Response body example:
-
-```json
-{
-  "_id": 1,
-  "name": "João da Silva",
-  "location": [-3.53198127, -10.3964720]
-}
-```
-
----
-
-### List users
-
-```
-GET /api/v1/users
-```
-
-#### Input filter parameters
-
-  - `per_page`: _number_ default: 10. maximum: 20 (optional)
-  - `page`: _number_ (optional)
-
-#### Response
-
-Object containing user data
-
-Status codes:
- - `200` Ok
- - `400` Bad request
-
-Response body:
- - `count` _int_
- - `per_page` _int_
- - `page` _int_
- - `data` _[[sensor](#response-4)]_
 
 ---
 
@@ -96,15 +63,16 @@ Response body:
 ### Update user
 
 **Authentication needed**: logged with same user id.
+
 ```
 PUT /api/v1/users/:id
 ```
 
-#### Input
+#### Parameters
 
  - `name`: *string* User name *(optional)*
- - `old_password`: *string* Old password *(needed if new password is present)*
- - `new_password`: *string* New password *(optional)*
+ - `currentPassword`: *string* Old password *(needed if new password is present)*
+ - `password`: *string* New password *(optional)*
  - `longitude`: *number* User longitude *(optional)*
  - `latitute`: *number* User latitude *(optional)*
 
@@ -120,20 +88,78 @@ On success, returns the updated user.
 
 [back to index]
 
-### Delete user
+---
 
-Authentication needed: must be admin with different user id.
+### Get user
+
 ```
-DELETE /api/v1/user/:id
+GET /api/v1/users/:id
 ```
+
+#### Parameters
+
+This route doesn't accept parameters.
+
+#### Possible responses
+
+##### **Success**
+  * Status: `200 (OK)`
+  * Response has user as JSON:  
+  
+##### **Failure**
+  * Status: `400 (bad request)`
+  * Response includes errors as JSON
+
+##### **Not found**
+  * Status: `404 (not found)`
+  * Response includes errors as JSON
+
+[back to index]    
+
+---
+
+### List users
+
+```
+GET /api/v1/users
+```
+
+#### Parameters
+
+  - `perPage`: _number_ (default: 10)
+  - `page`: _number_ (optional)
 
 #### Response
 
-Status codes:
- - `204` Reading deleted successfully
- - `401` Unauthorized
- - `404` Not found
+#### Possible responses
 
- [back to index]
+##### **Success**
+  * Status: `200 (OK)`
+  * Response has pagination parameters and user list:
+  
+    ```javascript
+    {
+      count: 26,
+      perPage: 10,
+      page: 2,
+      users: [{
+        _id: 33,
+        name: 'Mariazinha'
+      },{
+        _id: 55,
+        name: 'Joãozinho'
+      }]
+    }    
+    ```
+  
+##### **Failure**
+  * Status: `400 (bad request)`
+  * Response includes errors as JSON
+
+##### **Not found**
+  * Status: `404 (not found)`
+  * Response includes errors as JSON
+
+[back to index]    
 
 [back to index]: #index
